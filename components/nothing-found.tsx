@@ -1,0 +1,39 @@
+import NoResultsIcon from '@/assets/images/icons/no-results';
+import { typography } from '@/constants/typography';
+import { StyleSheet, Text, View } from 'react-native';
+
+const NothingFoundCard = ({ search }: { search: string }) => {
+  return (
+    <View
+      style={{
+        justifyContent: 'center',
+        alignItems: 'center',
+        backgroundColor: 'green',
+      }}
+    >
+      <NoResultsIcon />
+      <Text style={styles.title}>Nothing Found</Text>
+      <Text style={styles.description}>
+        {`It looks like we couldn't find any results for `}
+        <Text style={styles.searchText}>{search}</Text>
+      </Text>
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  title: {
+    ...typography.h3,
+    paddingTop: 22,
+  },
+  description: {
+    ...typography.bodyM,
+    paddingTop: 12,
+  },
+  searchText: {
+    ...typography.bodyM,
+    fontWeight: '700',
+  },
+});
+
+export default NothingFoundCard;
