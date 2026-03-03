@@ -13,37 +13,31 @@ export type TypographyVariant =
 
 export const typography: Record<TypographyVariant, TextStyle> = {
   h1: {
-    fontFamily: 'Epilogue',
+    fontFamily: 'Epilogue_800ExtraBold',
     fontSize: 24,
     letterSpacing: 24 * 0.01,
-    fontWeight: 'bold',
-    // fontWeight: 'extrabold',
   },
   h2: {
     fontFamily: 'Epilogue',
     fontSize: 18,
     letterSpacing: 18 * 0.005,
     fontWeight: 'bold',
-    // fontWeight: 'extrabold',
   },
   h3: {
-    fontFamily: 'Epilogue',
+    fontFamily: 'Epilogue_800ExtraBold',
     fontSize: 16,
     lineHeight: 18,
     letterSpacing: 16 * 0.005,
     fontWeight: 'bold',
-    // fontWeight: 'extrabold',
   },
   h4: {
     fontFamily: 'Epilogue',
     fontSize: 14,
     fontWeight: 'bold',
-    // fontWeight: 'extrabold',
   },
   body: {
     fontFamily: 'Epilogue',
     fontWeight: 'regular',
-
     fontSize: 14,
     lineHeight: 20,
     letterSpacing: 0,
@@ -61,7 +55,6 @@ export const typography: Record<TypographyVariant, TextStyle> = {
     fontSize: 14,
     lineHeight: 20,
   },
-
   captionM: {
     fontFamily: 'Epilogue',
     fontWeight: '600',

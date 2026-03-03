@@ -5,14 +5,20 @@ import { StyleSheet, Text, View } from 'react-native';
 const DetailsCard = ({
   title,
   description,
+  children,
 }: {
   title: string;
-  description: string;
+  description?: string;
+  children?: React.ReactNode;
 }) => {
   return (
     <View style={styles.container}>
       <Text style={typography.bodyS}>{title}</Text>
-      <Text style={typography.h4}>{description}</Text>
+      {children ? (
+        children
+      ) : (
+        <Text style={typography.bodyM}>{description}</Text>
+      )}
     </View>
   );
 };

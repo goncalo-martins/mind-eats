@@ -9,7 +9,7 @@ type Props = {
 
 export default function NoResultsIcon({
   size = 64,
-  color = '#80E619',
+  color = '#A3AE97',
   strokeWidth = 4,
 }: Props) {
   return (

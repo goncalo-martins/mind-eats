@@ -1,15 +1,26 @@
 import { BaseColors } from '@/constants/colors';
 import { typography } from '@/constants/typography';
 import { IRecipe } from '@/types/recipe';
-import { ActivityIndicator, FlatList, StyleSheet, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  Text,
+  View,
+} from 'react-native';
 import RecipeCard from './recipe-card';
 
 const RecipeList = ({
   items,
   isLoading,
+  title,
+  isSearching = false,
 }: {
   items: IRecipe[];
   isLoading: boolean;
+  title?: string;
+  isSearching?: boolean;
 }) => {
   if (isLoading && items.length === 0) {
     return (
@@ -19,14 +30,19 @@ const RecipeList = ({
     );
   }
   return (
-    <FlatList
-      numColumns={2}
-      style={styles.container}
-      data={items}
-      renderItem={({ item }) => <RecipeCard item={item} />}
-      keyExtractor={(item, index) => index.toString()}
-      refreshing={isLoading}
-    />
+    <ScrollView style={{ flex: 1, paddingHorizontal: 16 }}>
+      {title && !isSearching && <Text style={styles.title}>{title}</Text>}
+      <FlatList
+        scrollEnabled={false}
+        numColumns={2}
+        style={styles.container}
+        data={items}
+        renderItem={({ item }) => <RecipeCard item={item} />}
+        keyExtractor={(item, index) => index.toString()}
+        refreshing={isLoading}
+        columnWrapperStyle={{ gap: 16 }}
+      />
+    </ScrollView>
   );
 };
 
@@ -41,7 +57,7 @@ const styles = StyleSheet.create({
   },
   title: {
     ...typography.h1,
-    paddingBottom: 16,
+    marginBottom: 16,
   },
   description: {
     ...typography.bodyM,

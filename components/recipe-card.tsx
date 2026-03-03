@@ -1,22 +1,48 @@
+import FavouriteIcon from '@/assets/images/icons/favourite';
 import { BaseColors } from '@/constants/colors';
 import { typography } from '@/constants/typography';
+import { useRecipes } from '@/context/RecipesContext';
 import { IRecipe } from '@/types/recipe';
 import { useRouter } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { Image, Pressable, StyleSheet, Text } from 'react-native';
+import ActionButton from './action-button';
 
 const RecipeCard = ({ item }: { item: IRecipe }) => {
   const router = useRouter();
-  console.log('ITEM', JSON.stringify(item));
+  const [isFavorite, setIsFavorite] = useState(false); // TODO: Get this from context or state
+
+  const { favourites } = useRecipes();
+
+  useEffect(() => {
+    if (item?.id) {
+      setIsFavorite(favourites.some((fav) => fav.id === item.id));
+    }
+  }, [favourites, item]);
+
   return (
     <Pressable
       style={styles.container}
       onPress={() =>
         router.push({
-          pathname: 'recipe-details',
-          params: { recipe: JSON.stringify(item) },
+          pathname: '/recipe-details',
+          params: { recipeId: JSON.stringify(item.id) },
         })
       }
     >
+      {isFavorite && (
+        <ActionButton
+          icon={
+            <FavouriteIcon
+              color={BaseColors.highlightDark}
+              width={20}
+              height={20}
+            />
+          }
+          style={styles.favoriteBtn}
+        />
+      )}
+
       <Image source={{ uri: item.image }} style={styles.mealImage} />
       <Text style={styles.mealType}>
         {item.mealType.join(', ').toUpperCase()}
@@ -29,7 +55,10 @@ const RecipeCard = ({ item }: { item: IRecipe }) => {
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, marginBottom: 20.67 },
+  container: {
+    flex: 1,
+    marginBottom: 20,
+  },
   mealImage: {
     width: '100%',
     height: 136,
@@ -38,13 +67,21 @@ const styles = StyleSheet.create({
   mealType: {
     marginTop: 16,
     ...typography.captionM,
-    color: BaseColors.hightlightDark,
+    color: BaseColors.highlightDark,
   },
   mealName: {
     marginTop: 6,
     ...typography.h3,
     color: BaseColors.neutralDarkDarkest,
     marginBottom: 8,
+  },
+  favoriteBtn: {
+    position: 'absolute',
+    borderRadius: 32,
+    top: 10,
+    right: 10,
+    zIndex: 1,
+    backgroundColor: BaseColors.highlightLightest,
   },
 });
 

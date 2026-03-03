@@ -8,7 +8,7 @@ const NothingFoundCard = ({ search }: { search: string }) => {
       style={{
         justifyContent: 'center',
         alignItems: 'center',
-        backgroundColor: 'green',
+        paddingHorizontal: 16,
       }}
     >
       <NoResultsIcon />
@@ -29,6 +29,7 @@ const styles = StyleSheet.create({
   description: {
     ...typography.bodyM,
     paddingTop: 12,
+    textAlign: 'center',
   },
   searchText: {
     ...typography.bodyM,
